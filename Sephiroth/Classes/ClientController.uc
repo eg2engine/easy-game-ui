@@ -5385,6 +5385,24 @@ function Actor SpawnFireEffect(Skill Skill, Actor TargetActor, vector TargetLoca
 	local float rot;
 	
 	// 验证目标有效性：如果目标对象为空或已被标记删除
+	// 延迟动画回调可能保留已失效的目标地址；先核对关卡成员，再读取任何目标字段。
+	// 复用原有 Shot/i 局部变量，不增加原生类字段；仅在发射事件中执行。
+	if (TargetActor != None)
+	{
+		i = 0;
+		foreach AllActors(class'Actor', Shot)
+		{
+			if (Shot == TargetActor)
+			{
+				i = 1;
+				break;
+			}
+		}
+		if (i == 0)
+			TargetActor = None;
+		Shot = None;
+	}
+
 	if ( TargetActor == None || TargetActor.bDeleteMe ) 
 	{
 		// 特殊处理：如果是SecondSkill类型，且技能类型为4（可能是范围技能），允许继续执行

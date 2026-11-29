@@ -1,0 +1,50 @@
+{
+  "version": "V3.2",
+  "files": [
+    {
+      "path": "Bin/SEP.exe",
+      "size": 214016,
+      "sha256": "b079f89b8aa7598bc2a7e257e0bf1a003b798214f4081a71c17b3027ef42bea6"
+    },
+    {
+      "path": "Bin/D3D9Drv.dll",
+      "size": 704512,
+      "sha256": "68ad92fd70514628f365cb98d6c316b765ac88b6724917f5ad7ec9b04a0e98a3"
+    },
+    {
+      "path": "Bin/ActiveFx.spg",
+      "size": 147499,
+      "sha256": "f6bc6e47a83518c9f7d09fcd42dd2394ed701a68122e93304f463b5830c9d16d"
+    },
+    {
+      "path": "Bin/BlueFx.spg",
+      "size": 840001,
+      "sha256": "09f0a28f04b2208746062ba7ae3e8c02cc49c7f8d14764a6c3d5b2238dc47e09"
+    },
+    {
+      "path": "Bin/MonsterFx.spg",
+      "size": 216951,
+      "sha256": "a86890d14eedeac4450e8d23f52742286cf8f7af8a8d054a674458a7f0b2162f"
+    },
+    {
+      "path": "Bin/RedFx.spg",
+      "size": 84940,
+      "sha256": "be218c4d0844eacbffedd8115c90da7fd89fbe6e438f4d22dc5b4f47d7906676"
+    },
+    {
+      "path": "Bin/Sephiroth.spg",
+      "size": 1987115,
+      "sha256": "fe02c420b3e88c2e0227cfb66d29340b8d76b3c5b805185466af09a8f24e5226"
+    },
+    {
+      "path": "Bin/SpecialFx.spg",
+      "size": 161559,
+      "sha256": "1931411c44c6c58578d48c3b97a357cb3d81cfe05e19826d61ed8ee366820885"
+    },
+    {
+      "path": "Bin/TransFx.spg",
+      "size": 105907,
+      "sha256": "0870780f83259bcd6b2f4cdaf97d5e17d1f0199bf8096435e64dd424a5f1af7f"
+    }
+  ]
+}

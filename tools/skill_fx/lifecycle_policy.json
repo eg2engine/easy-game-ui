@@ -1,0 +1,331 @@
+[
+  {
+    "class_name": "ActiveFx.CrashSword_Casting",
+    "emitter": true,
+    "configured_cycle_bound": 1.667,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "ActiveFx.BlueFull_Casting",
+    "emitter": true,
+    "configured_cycle_bound": 4.54,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "ActiveFx.ColdReflection_Casting",
+    "emitter": true,
+    "configured_cycle_bound": 4.6,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "ActiveFx.Riot_Casting",
+    "emitter": true,
+    "configured_cycle_bound": 1.05,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "ActiveFx.Demolition_Casting",
+    "emitter": true,
+    "configured_cycle_bound": 1.05,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "ActiveFx.Untouchable_Casting",
+    "emitter": true,
+    "configured_cycle_bound": 2.14,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "ActiveFx.Eradication_Casting",
+    "emitter": true,
+    "configured_cycle_bound": 5.5,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "ActiveFx.Nightmare",
+    "emitter": true,
+    "configured_cycle_bound": 2.433,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "ActiveFx.AcheronFlame_Explosion",
+    "emitter": true,
+    "configured_cycle_bound": 2.1,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "ActiveFx.HailStorm_Explosion",
+    "emitter": true,
+    "configured_cycle_bound": 7.733,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "MonsterFx.MultiHits",
+    "emitter": true,
+    "configured_cycle_bound": 1.75,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "MonsterFx.ReflectHits",
+    "emitter": true,
+    "configured_cycle_bound": 1.75,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "MonsterFx.RegionHealing",
+    "emitter": true,
+    "configured_cycle_bound": 5.0,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "MonsterFx.SelfHealing",
+    "emitter": true,
+    "configured_cycle_bound": 7.333,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "SpecialFx.ManaBarrierBlue",
+    "emitter": true,
+    "configured_cycle_bound": 4.2,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "TransFx.RestraintShot_Explo",
+    "emitter": true,
+    "configured_cycle_bound": 4.6,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "TransFx.Cancelation_Explo",
+    "emitter": true,
+    "configured_cycle_bound": 1.65,
+    "lifespan": 30.0,
+    "auto_destroy": true
+  },
+  {
+    "class_name": "ActiveFx.Active_BlastBlade",
+    "emitter": false,
+    "configured_cycle_bound": 3.0,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "ActiveFx.Active_BlastFist",
+    "emitter": false,
+    "configured_cycle_bound": 3.0,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "ActiveFx.Active_RainbowArrow_Second",
+    "emitter": false,
+    "configured_cycle_bound": 1.0,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "BlueFx.Blue_Blizzard",
+    "emitter": false,
+    "configured_cycle_bound": 6.0,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.AcheronFlameAtk",
+    "emitter": false,
+    "configured_cycle_bound": 2.1,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.BlackBlastFx",
+    "emitter": false,
+    "configured_cycle_bound": 30.1,
+    "lifespan": 31.1,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.BladeStormAtk",
+    "emitter": false,
+    "configured_cycle_bound": 1.5,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.BurningAtk",
+    "emitter": false,
+    "configured_cycle_bound": 6.0,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.CancelationAtk",
+    "emitter": false,
+    "configured_cycle_bound": 1.65,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.CandyMagicFx",
+    "emitter": false,
+    "configured_cycle_bound": 6.0,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.DeathLineFx",
+    "emitter": false,
+    "configured_cycle_bound": 6.0,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.EarthPikeAtk",
+    "emitter": false,
+    "configured_cycle_bound": 2.1,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.ExploAtk",
+    "emitter": false,
+    "configured_cycle_bound": 6.25,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.FetterAtk",
+    "emitter": false,
+    "configured_cycle_bound": 1.1,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.FireBurstAtk",
+    "emitter": false,
+    "configured_cycle_bound": 0.0,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.FormicAcidAtk",
+    "emitter": false,
+    "configured_cycle_bound": 2.05,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.FreezenGround",
+    "emitter": false,
+    "configured_cycle_bound": 0.0,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.HailStormAtk",
+    "emitter": false,
+    "configured_cycle_bound": 7.733,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.HailStormEx",
+    "emitter": false,
+    "configured_cycle_bound": 1.1,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.IceColumnsFx",
+    "emitter": false,
+    "configured_cycle_bound": 5.111,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.NightmareAtk",
+    "emitter": false,
+    "configured_cycle_bound": 2.433,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.NULL_EFFECT",
+    "emitter": false,
+    "configured_cycle_bound": 0.0,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.PhantomFireAtk",
+    "emitter": false,
+    "configured_cycle_bound": 1.25,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.StornStormAtk",
+    "emitter": false,
+    "configured_cycle_bound": 7.65,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.TestAtk",
+    "emitter": false,
+    "configured_cycle_bound": 6.0,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "MonsterFx.ThunderBoltFx",
+    "emitter": false,
+    "configured_cycle_bound": 3.0,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "RedFx.RED_FireRain",
+    "emitter": false,
+    "configured_cycle_bound": 1.5,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "RedFx.RED_MeteoricShower",
+    "emitter": false,
+    "configured_cycle_bound": 1.0,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "TransFx.SilenceAuraFx",
+    "emitter": false,
+    "configured_cycle_bound": 1.2,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  },
+  {
+    "class_name": "TransFx.WinterRestrictionFx",
+    "emitter": false,
+    "configured_cycle_bound": 1.1,
+    "lifespan": 10.0,
+    "auto_destroy": false
+  }
+]

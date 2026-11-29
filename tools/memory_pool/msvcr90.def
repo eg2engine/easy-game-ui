@@ -1,0 +1,3 @@
+LIBRARY MSVCR90.dll
+EXPORTS
+ _except_handler3

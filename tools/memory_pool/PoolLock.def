@@ -1,0 +1,7 @@
+LIBRARY PoolLock
+EXPORTS
+ KXPoolFree=_KXPoolFree@8
+ KXPoolRealloc=_KXPoolRealloc@16
+ KXPoolFreeBody=_KXPoolFreeBody@8
+ KXPoolReallocBody=_KXPoolReallocBody@16
+ KXPoolOOM=_KXPoolOOM@8
