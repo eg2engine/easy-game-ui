@@ -1,0 +1,179 @@
+﻿{
+  "version": "V3.15",
+  "delivery": "cumulative",
+  "previous": "V3.14",
+  "baseline": "EGClient 2026-11-30",
+  "changed_since_v314": [
+    "Bin/SephirothUI.spg"
+  ],
+  "files": [
+    {
+      "path": "Bin/ALAudio.dll",
+      "bytes": 97280,
+      "original_sha256": "269e8cfec4707ea10e3237c92e51e2414798bc56fc68eea5b61e505ed9706bb9",
+      "v314_sha256": "9375eb939199f1bc84a67c7493441112dcd29d1719c16c9cdda38e6499756b18",
+      "updated_sha256": "9375eb939199f1bc84a67c7493441112dcd29d1719c16c9cdda38e6499756b18",
+      "first_delivery": "V3.3"
+    },
+    {
+      "path": "Bin/ActiveFx.spg",
+      "bytes": 159323,
+      "original_sha256": "f6bc6e47a83518c9f7d09fcd42dd2394ed701a68122e93304f463b5830c9d16d",
+      "v314_sha256": "ba69681075381b0a73ed616013e472934bd425773a747dff806ee4d9c2c96728",
+      "updated_sha256": "ba69681075381b0a73ed616013e472934bd425773a747dff806ee4d9c2c96728",
+      "first_delivery": "V3.2"
+    },
+    {
+      "path": "Bin/BlueFx.spg",
+      "bytes": 840001,
+      "original_sha256": "09f0a28f04b2208746062ba7ae3e8c02cc49c7f8d14764a6c3d5b2238dc47e09",
+      "v314_sha256": "09f0a28f04b2208746062ba7ae3e8c02cc49c7f8d14764a6c3d5b2238dc47e09",
+      "updated_sha256": "09f0a28f04b2208746062ba7ae3e8c02cc49c7f8d14764a6c3d5b2238dc47e09",
+      "first_delivery": "V3.2"
+    },
+    {
+      "path": "Bin/Core.dll",
+      "bytes": 1067520,
+      "original_sha256": "33907a003d897a088213c3bab4ac247a48370801ba94ca2880658ed016800c2d",
+      "v314_sha256": "32530a3fb6a22ff676468e43d921f6ca769ee1b87579e2763d57b6d440426eb9",
+      "updated_sha256": "32530a3fb6a22ff676468e43d921f6ca769ee1b87579e2763d57b6d440426eb9",
+      "first_delivery": "V3.7"
+    },
+    {
+      "path": "Bin/D3D9Drv.dll",
+      "bytes": 710144,
+      "original_sha256": "68ad92fd70514628f365cb98d6c316b765ac88b6724917f5ad7ec9b04a0e98a3",
+      "v314_sha256": "ffae0be0f632c7fe1c152827c6ad87e664576d57ae0db4037e35b36a35e10ff3",
+      "updated_sha256": "ffae0be0f632c7fe1c152827c6ad87e664576d57ae0db4037e35b36a35e10ff3",
+      "first_delivery": "V3.2"
+    },
+    {
+      "path": "Bin/D3DDrv.dll",
+      "bytes": 516096,
+      "original_sha256": "d2f8a7e5e6f1bb9b2f4d52065ac6ca1e3675cb17085c1cfed6a86fb9d86c4045",
+      "v314_sha256": "9e3889a8bbb49df34be105646414b75fd7dbd61d6c90753ec978e54a561d9732",
+      "updated_sha256": "9e3889a8bbb49df34be105646414b75fd7dbd61d6c90753ec978e54a561d9732",
+      "first_delivery": "V3.3"
+    },
+    {
+      "path": "Bin/EGDisplayRecovery.dll",
+      "bytes": 93696,
+      "original_sha256": null,
+      "v314_sha256": "c86f59f8d31d69dde910a9db50d89ff57f60c34b34e58b62ca2e7d3a71cfd5c7",
+      "updated_sha256": "c86f59f8d31d69dde910a9db50d89ff57f60c34b34e58b62ca2e7d3a71cfd5c7",
+      "first_delivery": "V3.9"
+    },
+    {
+      "path": "Bin/EnchantFx.spg",
+      "bytes": 337960,
+      "original_sha256": "e00200e276436ceaca47b53a6e919b3b5caab44af4c5afb30879d1dde5947717",
+      "v314_sha256": "6b881fdc5ed487291463ae02ad355c32895d87fd66774171e2ec015ea10c8da5",
+      "updated_sha256": "6b881fdc5ed487291463ae02ad355c32895d87fd66774171e2ec015ea10c8da5",
+      "first_delivery": "V3.3"
+    },
+    {
+      "path": "Bin/Engine.dll",
+      "bytes": 4060160,
+      "original_sha256": "78e73396dd37c84332688aa56b941642ec76a16a16c58c9c1cbbcc0b39b8dfa8",
+      "v314_sha256": "9b70cd32df855d6823d6026e769907f9077af70ebca88bbd86dce86730382629",
+      "updated_sha256": "9b70cd32df855d6823d6026e769907f9077af70ebca88bbd86dce86730382629",
+      "first_delivery": "V3.3"
+    },
+    {
+      "path": "Bin/Engine.spg",
+      "bytes": 3369829,
+      "original_sha256": "6abbfb8f6890e7657530c9898a6ba6b552f1ac6cf2fe96dae6295a4a47954072",
+      "v314_sha256": "c6163a35869ec9a10cf71bfcf36064278ecb0d67f1f0b2bbb9aced040a77c20c",
+      "updated_sha256": "c6163a35869ec9a10cf71bfcf36064278ecb0d67f1f0b2bbb9aced040a77c20c",
+      "first_delivery": "V3.3"
+    },
+    {
+      "path": "Bin/GuardStoneFx.spg",
+      "bytes": 35267,
+      "original_sha256": "b38347c66721d9b625453cc5e26f0009b930c38a49dd10e4b0ea2cc0b08c5c53",
+      "v314_sha256": "c0d971a00c289e8bb082fcd91764fd440a58a08045fa0a0626b23ad5f080368d",
+      "updated_sha256": "c0d971a00c289e8bb082fcd91764fd440a58a08045fa0a0626b23ad5f080368d",
+      "first_delivery": "V3.3"
+    },
+    {
+      "path": "Bin/IpDrv.dll",
+      "bytes": 237056,
+      "original_sha256": "26637107091f0639d6f28b83fddafa5163d74eaeb0bd90e5c15093f399864a08",
+      "v314_sha256": "2e689e5b827ab9123a42741164277540f7ee8664fa8ceed3379ec05c771e7b52",
+      "updated_sha256": "2e689e5b827ab9123a42741164277540f7ee8664fa8ceed3379ec05c771e7b52",
+      "first_delivery": "V3.3"
+    },
+    {
+      "path": "Bin/MonsterFx.spg",
+      "bytes": 216951,
+      "original_sha256": "a86890d14eedeac4450e8d23f52742286cf8f7af8a8d054a674458a7f0b2162f",
+      "v314_sha256": "a86890d14eedeac4450e8d23f52742286cf8f7af8a8d054a674458a7f0b2162f",
+      "updated_sha256": "a86890d14eedeac4450e8d23f52742286cf8f7af8a8d054a674458a7f0b2162f",
+      "first_delivery": "V3.2"
+    },
+    {
+      "path": "Bin/RedFx.spg",
+      "bytes": 84940,
+      "original_sha256": "be218c4d0844eacbffedd8115c90da7fd89fbe6e438f4d22dc5b4f47d7906676",
+      "v314_sha256": "be218c4d0844eacbffedd8115c90da7fd89fbe6e438f4d22dc5b4f47d7906676",
+      "updated_sha256": "be218c4d0844eacbffedd8115c90da7fd89fbe6e438f4d22dc5b4f47d7906676",
+      "first_delivery": "V3.2"
+    },
+    {
+      "path": "Bin/SEP.exe",
+      "bytes": 214016,
+      "original_sha256": "91d664b9ce3eb160d4b1eec4e00568dcb4090e5b6cee8bc015a3818f2159ab0d",
+      "v314_sha256": "91d664b9ce3eb160d4b1eec4e00568dcb4090e5b6cee8bc015a3818f2159ab0d",
+      "updated_sha256": "91d664b9ce3eb160d4b1eec4e00568dcb4090e5b6cee8bc015a3818f2159ab0d",
+      "first_delivery": "V3.2"
+    },
+    {
+      "path": "Bin/Sephiroth.dll",
+      "bytes": 2036736,
+      "original_sha256": "9d1e37d980407d01226120004deb4b9a14acab66cf2a0140ba75697b74153ab2",
+      "v314_sha256": "a8620028eae9f609c07e4bd7575ee18a4acd604d1467b688edf37317017bc30b",
+      "updated_sha256": "a8620028eae9f609c07e4bd7575ee18a4acd604d1467b688edf37317017bc30b",
+      "first_delivery": "V3.3"
+    },
+    {
+      "path": "Bin/Sephiroth.spg",
+      "bytes": 4008919,
+      "original_sha256": "c6678d05c0e7d2b54f69c30f57761c8722f03b91267b2060a20ed4f58d8c4f03",
+      "v314_sha256": "2ebab4945ba87c8cc4bfb25495a25582b8f0baf964c2bf03916aaf2f9a761a79",
+      "updated_sha256": "2ebab4945ba87c8cc4bfb25495a25582b8f0baf964c2bf03916aaf2f9a761a79",
+      "first_delivery": "V3.2"
+    },
+    {
+      "path": "Bin/SephirothUI.spg",
+      "bytes": 5562271,
+      "original_sha256": "51a2455d351b400fe0cced41b737fa1c535408e37177efb75adf15544adbcfa3",
+      "v314_sha256": "59a6a4ebe16f27efd9d60f5c395a396cd8fc26b4692af4bfa0bc0e040e671eae",
+      "updated_sha256": "17bee0ceba918389beb6f7dcdb7dbaa71f03a07347f23cd2bc01710cf61cce81",
+      "first_delivery": "V3.3"
+    },
+    {
+      "path": "Bin/SpecialFx.spg",
+      "bytes": 184824,
+      "original_sha256": "1931411c44c6c58578d48c3b97a357cb3d81cfe05e19826d61ed8ee366820885",
+      "v314_sha256": "a740ff24eab33e4249c0ec58b3ea19eaa4203597df2e6521403b5574e270b833",
+      "updated_sha256": "a740ff24eab33e4249c0ec58b3ea19eaa4203597df2e6521403b5574e270b833",
+      "first_delivery": "V3.2"
+    },
+    {
+      "path": "Bin/TransFx.spg",
+      "bytes": 105907,
+      "original_sha256": "0870780f83259bcd6b2f4cdaf97d5e17d1f0199bf8096435e64dd424a5f1af7f",
+      "v314_sha256": "0870780f83259bcd6b2f4cdaf97d5e17d1f0199bf8096435e64dd424a5f1af7f",
+      "updated_sha256": "0870780f83259bcd6b2f4cdaf97d5e17d1f0199bf8096435e64dd424a5f1af7f",
+      "first_delivery": "V3.2"
+    },
+    {
+      "path": "Bin/WinDrv.dll",
+      "bytes": 527360,
+      "original_sha256": "aa3eaaa15f07e901dbe0122bbdc76d88ce3ca5119c60340b6a0f76de4436aa78",
+      "v314_sha256": "f9da622c1adcea77686debc5d0300b7a49992cab3af42a23fee37e7e9e623bd1",
+      "updated_sha256": "f9da622c1adcea77686debc5d0300b7a49992cab3af42a23fee37e7e9e623bd1",
+      "first_delivery": "V3.3"
+    }
+  ]
+}

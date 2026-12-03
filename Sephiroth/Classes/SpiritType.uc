@@ -21,6 +21,13 @@ function SummonSpirit(Actor Host, string Name)
 
 event Destroyed()
 {
+	local ClientController Holder;
+    foreach AllObjects(class'ClientController', Holder)
+    {
+        if (Holder.Level != None && !Holder.bDeleteMe && Holder.ReleaseSpiritReference(Self))
+            break;
+    }
+
 	Super.Destroyed();
 	if (SpiritEffect != None) {
 		SpiritEffect.Destroy();

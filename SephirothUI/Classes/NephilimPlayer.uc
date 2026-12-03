@@ -114,7 +114,14 @@ function Pull(Skill Skill, Actor TargetActor, float GivenSpeed)
 	if ( Hero(Pawn).GetRightHand().IsA('CrossBow') )
 		ShotName = 'ShotC';
 	else
+	{
 		ShotName = 'Shot';
+		if (Hero(Pawn) != None && !Hero(Pawn).bDeleteMe && !Hero(Pawn).bIsDead
+		    && Hero(Pawn).bArmed && Hero(Pawn).IsA('Nephilim')
+		    && Hero(Pawn).Attachments[3] == None && Hero(Pawn).Attachments[2] != None
+		    && Hero(Pawn).Attachments[2].IsA('Bow'))
+			Hero(Pawn).CheckArrow();
+	}
 
 	if ( Net != None ) 
 	{
@@ -526,7 +533,14 @@ state BowAttacking extends Attacking
 	event ActionEnd(bool bTweenToIdle, optional float TweenTime)
 	{
 		if (Pawn != None)
+		{
+			if (Hero(Pawn) != None && !Hero(Pawn).bDeleteMe && !Hero(Pawn).bIsDead
+			    && Hero(Pawn).bArmed && Hero(Pawn).IsA('Nephilim')
+			    && Hero(Pawn).Attachments[3] == None && Hero(Pawn).Attachments[2] != None
+			    && Hero(Pawn).Attachments[2].IsA('Bow'))
+				Hero(Pawn).CheckArrow();
 			Character(Pawn).StartIdle(bTweenToIdle, TweenTime);
+		}
 		ThisSkill = None;
 	}
 	event Timer()
@@ -855,7 +869,8 @@ event NetRecv_ActRange(Skill Skill, Actor TargetActor, vector TargetLocation, fl
 
 event NetRecv_BowAttackFire(Actor Target)
 {
-	Hero(Pawn).DisarmArrow();
+	if (BowSkill(ThisSkill) != None)
+		Hero(Pawn).DisarmArrow();
 	FireBow(ThisSkill, Target);
 	bJustFired = True;		
 }
@@ -913,6 +928,14 @@ exec function FinishSpirit(string SpiritName)
 exec function ShotTest()
 {
 	Pawn.LoopAnim('Shot');
+}
+
+function bool ReleaseSpiritReference(Actor ReleasedSpirit)
+{
+    if (SpiritType != ReleasedSpirit)
+        return false;
+    SpiritType = None;
+    return true;
 }
 
 defaultproperties

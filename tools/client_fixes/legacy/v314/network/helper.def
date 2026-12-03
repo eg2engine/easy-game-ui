@@ -1,0 +1,8 @@
+EXPORTS
+KXHandshakeRecv=_KXHandshakeRecv@16
+KXHandshakeLastError=_KXHandshakeLastError@0
+KXHandshakeNativeClose=_KXHandshakeNativeClose@4
+KXHandshakePoll=_KXHandshakePoll@8
+KXHandshakeForget=_KXHandshakeForget@4
+KXHandshakeAbortThread=_KXHandshakeAbortThread@0
+KXLoginWait=_KXLoginWait@4

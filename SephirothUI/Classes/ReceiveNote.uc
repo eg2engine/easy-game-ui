@@ -173,21 +173,17 @@ function int GetNextNonReadNoteNum()
 
 function SetNoteNum(int Num)
 {
-	NoteNum = Num;
-
-	if ( NoteNum != -1 )	{
-
-		SephirothPlayer(PlayerOwner).Net.NotiNoteInboxRead(SephirothPlayer(PlayerOwner).InBoxNotes[NoteNum].NoteID);
-
-		// 읽은 알리미는 개수를 차감해준다.	- Xelloss
-		if ( !SephirothPlayer(PlayerOwner).InBoxNotes[NoteNum].bRead && SephirothPlayer(PlayerOwner).nNoteUnread > 0 )
-			SephirothPlayer(PlayerOwner).nNoteUnread--;
-	}
-
-	NextNoteNum = GetNextNonReadNoteNum();
-	RichEdit.bReadOnly = true; // jjh
-	RichEdit.SetText(SephirothPlayer(PlayerOwner).InBoxNotes[Num].Body);
-	// RichEdit.bReadOnly = true;
+    if (Num < 0 || Num >= SephirothPlayer(PlayerOwner).InBoxNotes.Length)
+        return;
+    NoteNum = Num;
+    if (!SephirothPlayer(PlayerOwner).InBoxNotes[Num].bRead && SephirothPlayer(PlayerOwner).Net != None)
+        SephirothPlayer(PlayerOwner).Net.NotiNoteInboxRead(SephirothPlayer(PlayerOwner).InBoxNotes[Num].NoteID);
+    NextNoteNum = GetNextNonReadNoteNum();
+    if (RichEdit != None)
+    {
+        RichEdit.bReadOnly = true;
+        RichEdit.SetText(SephirothPlayer(PlayerOwner).InBoxNotes[Num].Body);
+    }
 }
 
 function ResetDefaultPosition()		//2009.10.27.Sinhyub

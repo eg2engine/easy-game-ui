@@ -148,30 +148,80 @@ event LostChild(Actor Child)
 event Destroyed()
 {
 	local EffectProjectile P;
-
-	Super.Destroyed();
-
-	if ( IsA('Hero') || IsA('Monster') || IsA('GuardStone') || IsA('MatchStone') ) 
+	local Controller BoundServerController;
+	local GameManager RosterGame;
+	local ClientController LocalClient;
+	local ModelServerInfo DepartingInfo;
+	local int CreatureIndex;
+	if (IsA('Creature') && Level != None)
 	{
-		foreach DynamicActors (class'EffectProjectile', P) 
+	    RosterGame = GameManager(Level.Game);
+	    if (RosterGame != None)
+	    {
+	        for (CreatureIndex = RosterGame.Creatures.Length - 1; CreatureIndex >= 0; CreatureIndex--)
+	            if (RosterGame.Creatures[CreatureIndex] == Self)
+	                RosterGame.Creatures.Remove(CreatureIndex, 1);
+	        LocalClient = RosterGame.PlayerOwner;
+	        DepartingInfo = ModelServerInfo(Owner);
+	        if (DepartingInfo != None && Controller == None && Owner == DepartingInfo)
+	            SetOwner(None);
+	        else
+	            DepartingInfo = None;
+	        if (LocalClient != None && !LocalClient.bDeleteMe)
+	        {
+	            if (DepartingInfo != None && !DepartingInfo.bDeleteMe && !bDeleteMe)
+	                LocalClient.NetRecv_ActorOut(DepartingInfo, Self);
+	            if (LocalClient.AimActor == Self)
+	                LocalClient.SelectActor(None);
+	            if (LocalClient.LastHitEnemy == Self)
+	                LocalClient.LastHitEnemy = None;
+	            if (LocalClient.LockedTarget == Self)
+	                LocalClient.LockedTarget = None;
+	            if (LocalClient.SecondSkillTarget == Self)
+	                LocalClient.SecondSkillTarget = None;
+	            if (LocalClient.Hit.Actor == Self)
+	                LocalClient.Hit.Actor = None;
+	        }
+
+	    }
+	}
+
+	if (IsA('Creature'))
+	{
+		if (Controller == None && bIsDead)
+			goto CreatureControllersCleared;
+		if (Level != None)
 		{
-			P.ProcessDanglings(Self);
-			/*
-			if (P.Instigator == Self) {
-				//Log(Self$".Destroyed --> Setting Instigator as None for "$P);
-				P.Instigator = None;
+			for (BoundServerController = Level.ControllerList; BoundServerController != None; BoundServerController = BoundServerController.NextController)
+			{
+				if (ServerController(BoundServerController) != None)
+				{
+					if (BoundServerController.Pawn == Self) BoundServerController.Pawn = None;
+					if (Controller == BoundServerController)
+					{
+						Controller = None;
+						goto CreatureControllersCleared;
+					}
+				}
 			}
-			if (P.Shooter == Self) {
-				//Log(Self$".Destroyed --> Setting Shooter as None for "$P);
-				P.Shooter = None;
-			}
-			if (P.TargetActor == Self) {
-				//Log(Self$".Destroyed --> Setting TargetActor as None for "$P);
-				P.TargetActor = None;
-			}
-			*/
+		}
+		foreach AllObjects(class'ServerController', BoundServerController)
+		{
+			if (BoundServerController.Pawn == Self) BoundServerController.Pawn = None;
+			if (Controller == BoundServerController) Controller = None;
 		}
 	}
+CreatureControllersCleared:
+	Super.Destroyed();
+
+    foreach AllObjects(class'EffectProjectile', P)
+    {
+        if (P.Level != None && !P.bDeleteMe &&
+            (P.TargetActor == Self || P.Shooter == Self || P.Instigator == Self))
+        {
+            P.ProcessDanglings(Self);
+        }
+    }
 
 	// keios -haloeffect ����
 	if( HaloEffect != None )
@@ -617,10 +667,20 @@ state NetState_JustDead
 
 	function BeginState()
 	{
+		local ModelServerInfo DepartingInfo;
 		if (IsA('Creature') && Controller != None && !Controller.bDeleteMe) 
 		{
 			Controller.SetLocation(Location);
+			if (ServerController(Controller) != None && Controller.Pawn == Self)
+			{
+			    DepartingInfo = ServerController(Controller).MSI;
+			    if (DepartingInfo != None && (DepartingInfo.bDeleteMe || DepartingInfo.Owner != Controller))
+			        DepartingInfo = None;
+			    Controller.Pawn = None;
+			}
 			UnPossessed();
+			if (DepartingInfo != None && !DepartingInfo.bDeleteMe && Owner == None && Controller == None)
+			    SetOwner(DepartingInfo);
 		}
 		bJustDamaged = False;
 		bIsDead = True;
@@ -648,8 +708,46 @@ state NetState_JustDead
 	}
 	function Timer()
 	{
+		local GameManager RosterGame;
+		local ClientController LocalClient;
+		local ModelServerInfo DepartingInfo;
+		local int CreatureIndex;
 		if (IsA('Monster'))
+		{
+			if (IsA('Creature') && Level != None)
+			{
+			    RosterGame = GameManager(Level.Game);
+			    if (RosterGame != None)
+			    {
+			        for (CreatureIndex = RosterGame.Creatures.Length - 1; CreatureIndex >= 0; CreatureIndex--)
+			            if (RosterGame.Creatures[CreatureIndex] == Self)
+			                RosterGame.Creatures.Remove(CreatureIndex, 1);
+			        LocalClient = RosterGame.PlayerOwner;
+			        DepartingInfo = ModelServerInfo(Owner);
+			        if (DepartingInfo != None && Controller == None && Owner == DepartingInfo)
+			            SetOwner(None);
+			        else
+			            DepartingInfo = None;
+			        if (LocalClient != None && !LocalClient.bDeleteMe)
+			        {
+			            if (DepartingInfo != None && !DepartingInfo.bDeleteMe && !bDeleteMe)
+			                LocalClient.NetRecv_ActorOut(DepartingInfo, Self);
+			            if (LocalClient.AimActor == Self)
+			                LocalClient.SelectActor(None);
+			            if (LocalClient.LastHitEnemy == Self)
+			                LocalClient.LastHitEnemy = None;
+			            if (LocalClient.LockedTarget == Self)
+			                LocalClient.LockedTarget = None;
+			            if (LocalClient.SecondSkillTarget == Self)
+			                LocalClient.SecondSkillTarget = None;
+			            if (LocalClient.Hit.Actor == Self)
+			                LocalClient.Hit.Actor = None;
+			        }
+
+			    }
+			}
 			Destroy();
+		}
 	}
 }
 

@@ -30,7 +30,9 @@ event NetRecv_CreatureMove(vector Dest,float Speed)
 //@by wj(040311)------
 event NetRecv_StartStun()
 {
-	Character(Pawn).PlayAnimAction('Idle',1,0.1);
+    if (Character(Pawn) == None || Pawn.bDeleteMe || Pawn.Controller != Self)
+        return;
+    Character(Pawn).PlayAnimAction('Idle',1,0.1);
 }
 //--------------------
 
@@ -132,6 +134,8 @@ event Damaged(Pawn Attacker, Skill Skill, bool bPain, bool bKnockback, bool bCri
 	local string SoundString;
 	// 受击音效对象：加载后的音效资源
 	local Sound HitSound;
+    if (Character(Pawn) == None || Pawn.bDeleteMe || Pawn.Controller != Self)
+        return;
 
 	// ========== 第一步：判断是否为终结技能 ==========
 	// 如果技能存在且技能槽类型为终结技能（Finish），标记为终结技能
@@ -276,6 +280,7 @@ function DebugLog(string Message)
 event Tick(float DeltaTime)  // 2003.6.18 by BK
 {
 	Super.Tick(DeltaTime);
+	if (Pawn == None) return;
 	MonsterMove(DeltaTime);
 }
 

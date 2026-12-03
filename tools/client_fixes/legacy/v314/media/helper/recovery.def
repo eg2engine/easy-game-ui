@@ -1,0 +1,11 @@
+LIBRARY EGDisplayRecovery
+EXPORTS
+    EDR_Create9
+    EDR_DriverBeforeLock
+    EDR_DriverBeforeSetRes
+    EDR_DriverFailure
+    EDR_DriverSetResResult
+    EDR_DriverExit
+    EDR_DriverModeRetry
+    EDR_ResourceFailed
+    EDR_FrameUsable

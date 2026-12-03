@@ -1,0 +1,37 @@
+--- a/Engine/Classes/ObjectPool.uc
++++ b/Engine/Classes/ObjectPool.uc
+@@ -23,5 +23,9 @@
+ 
+ 	if(Result == None)
++	{
++		if (ObjectClass == class'ShadowBitmapMaterial')
++			return new(None) ObjectClass;
+ 		Result = new(Outer) ObjectClass;
++	}
+ 
+ 	return Result;
+--- a/Engine/Classes/ShadowProjector.uc
++++ b/Engine/Classes/ShadowProjector.uc
+@@ -44,5 +44,5 @@
+ 		ShadowTexture.ShadowActor = None;
+ 		
+-		if(!ShadowTexture.Invalid)
++		if(!ShadowTexture.Invalid && Level.ObjectPool != None && (!ShadowTexture.Outer.IsA('Level') || ShadowTexture.Outer == Level.ObjectPool.Outer))
+ 			Level.ObjectPool.FreeObject(ShadowTexture);
+ 
+@@ -162,5 +162,14 @@
+ 	{
+ 		if( ShadowTexture == None )
+-			ShadowTexture = new(None) class'ShadowBitmapMaterial';
++		{
++			if (Level.ObjectPool != None)
++				ShadowTexture = ShadowBitmapMaterial(Level.ObjectPool.AllocateObject(class'ShadowBitmapMaterial'));
++			if (ShadowTexture != None && ShadowTexture.Invalid)
++				ShadowTexture = None;
++			if (ShadowTexture == None)
++				ShadowTexture = new(None) class'ShadowBitmapMaterial';
++			if (ShadowTexture == None)
++				return;
++		}
+ 
+ 		BoundingSphere = ShadowActor.GetRenderBoundingSphere();

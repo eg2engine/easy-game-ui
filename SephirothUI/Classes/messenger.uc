@@ -1148,26 +1148,18 @@ function CloseSendNote_DirectInterface()
 
 function OpenReceiveNoteInterface(int Num)
 {
-	//+jhjung,2003.6.24
-	if (SendNote != None)
-		CloseSendNoteInterface();
-
-	if(ReceiveNote != None)
-		CloseReceiveNoteInterface();
-
-	SephirothPlayer(PlayerOwner).Net.NotiNoteInboxRead(SephirothPlayer(PlayerOwner).InBoxNotes[Num].NoteID);
-
-	// 읽은 알리미는 개수를 차감해준다.	- Xelloss
-	if ( !SephirothPlayer(PlayerOwner).InBoxNotes[Num].bRead && SephirothPlayer(PlayerOwner).nNoteUnread > 0 )
-		SephirothPlayer(PlayerOwner).nNoteUnread--;
-
-	ReceiveNote = ReceiveNote(AddInterface("SephirothUI.ReceiveNote"));
-
-	if(ReceiveNote != None)
-	{
-		ReceiveNote.ShowInterface();
-		ReceiveNote.SetNoteNum(Num);
-	}
+    if (Num < 0 || Num >= SephirothPlayer(PlayerOwner).InBoxNotes.Length)
+        return;
+    if (SendNote != None)
+        CloseSendNoteInterface();
+    if (ReceiveNote != None)
+        CloseReceiveNoteInterface();
+    ReceiveNote = ReceiveNote(AddInterface("SephirothUI.ReceiveNote"));
+    if (ReceiveNote != None)
+    {
+        ReceiveNote.ShowInterface();
+        ReceiveNote.SetNoteNum(Num);
+    }
 }
 
 function CloseReceiveNoteInterface()

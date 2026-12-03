@@ -230,10 +230,10 @@ function OnPostRender(HUD H, Canvas C)
 */
 
 	// 배고픔 게이지별 색 변화
-	if(PetSI.FoodGuage < 50)
-		BindTextureResource(Components[2],TextureResources[2]);
-	else if(PetSI.FoodGuage < 10)
+	if(PetSI.FoodGuage <= 10)
 		BindTextureResource(Components[2],TextureResources[3]);
+	else if(PetSI.FoodGuage <= 50)
+		BindTextureResource(Components[2],TextureResources[2]);
 	else
 		BindTextureResource(Components[2],TextureResources[1]);
 

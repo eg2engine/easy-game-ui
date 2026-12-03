@@ -684,6 +684,9 @@ event NetRecv_ActorOut(ServerInfo SI, Actor Actor)
 	local SephirothController Controller;
 	local Hero HeroActor;
 	local Pawn PawnActor;
+	local SpiritType LiveSpirit;
+	local LevelInfo SpiritLevel;
+	local bool bFoundSpirit;
 
 	// 调用父类处理，执行基础清理工作
 	Super.NetRecv_ActorOut(SI, Actor);
@@ -753,9 +756,56 @@ event NetRecv_ActorOut(ServerInfo SI, Actor Actor)
 			// 这是防止崩溃的关键步骤之一
 			// 在访问SpiritType之前，再次检查Actor是否仍然有效
 			// 因为Actor可能在之前的处理过程中被标记为删除
-			if ( CC.SpiritType != None && Actor != None && !Actor.bDeleteMe && CC.SpiritType.AnimHost == Actor ) 
+			if (CC.SpiritType != None)
 			{
-				CC.SpiritType.AnimHost = None;
+				foreach HeroActor.AllActors(class'SpiritType', LiveSpirit)
+				{
+					if (LiveSpirit == CC.SpiritType && LiveSpirit.Owner == HeroActor)
+					{
+						bFoundSpirit = True;
+						break;
+					}
+				}
+				if (!bFoundSpirit && CC.Level != HeroActor.Level)
+				{
+					foreach CC.AllActors(class'SpiritType', LiveSpirit)
+					{
+						if (LiveSpirit == CC.SpiritType && LiveSpirit.Owner == HeroActor)
+						{
+							bFoundSpirit = True;
+							break;
+						}
+					}
+				}
+				if (!bFoundSpirit)
+				{
+					foreach AllObjects(class'LevelInfo', SpiritLevel)
+					{
+						if (SpiritLevel != HeroActor.Level && SpiritLevel != CC.Level && SpiritLevel.Game != None
+							&& ((HeroActor.Level != None && SpiritLevel.Game == HeroActor.Level.Game)
+								|| (CC.Level != None && SpiritLevel.Game == CC.Level.Game)
+								|| (Level != None && SpiritLevel.Game == Level.Game)))
+						{
+							foreach SpiritLevel.AllActors(class'SpiritType', LiveSpirit)
+							{
+								if (LiveSpirit == CC.SpiritType && LiveSpirit.Owner == HeroActor)
+								{
+									bFoundSpirit = True;
+									break;
+								}
+							}
+							if (bFoundSpirit)
+								break;
+						}
+					}
+				}
+				if (bFoundSpirit)
+				{
+					if (LiveSpirit.AnimHost == Actor)
+						LiveSpirit.AnimHost = None;
+				}
+				else
+					CC.SpiritType = None;
 			}
 		}
 	}
@@ -1085,7 +1135,8 @@ event SetDamage(Pawn aPawn,int Damage,optional int Type)
 
 event ResetWaitingAttackResult()
 {
-	SephirothInterface(myHud).ResetWaitingAttackResult();
+    if (PSI != None)
+        PSI.nWaitingAttackResultCnt = 0;
 }
 
 function SpawnMissEffect(optional Pawn Attacker)
@@ -1564,9 +1615,12 @@ function PlayerJustDead()
 //@by wj(040622)------
 event NetRecv_PetInvenResize(int Width, int Height)
 {
-	PSI.PetInventory.InvenWidth = Width;
-	PSI.PetInventory.InvenHeight = Height;
-	SephirothInterface(myHud).PetBag.SetInvenSize(Width, Height);
+    if (PSI == None || PSI.PetInventory == None)
+        return;
+    PSI.PetInventory.InvenWidth = Width;
+    PSI.PetInventory.InvenHeight = Height;
+    if (SephirothInterface(myHUD) != None && SephirothInterface(myHUD).PetBag != None)
+        SephirothInterface(myHUD).PetBag.SetInvenSize(Width, Height);
 }
 
 event OpenPetDialogInterface()

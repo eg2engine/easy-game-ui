@@ -5383,25 +5383,59 @@ function Actor SpawnFireEffect(Skill Skill, Actor TargetActor, vector TargetLoca
 	local int i;
 	// 角度偏移：用于计算多发射物的扇形分布角度
 	local float rot;
+	local LevelInfo CandidateLevel;
 	
 	// 验证目标有效性：如果目标对象为空或已被标记删除
 	// 延迟动画回调可能保留已失效的目标地址；先核对关卡成员，再读取任何目标字段。
 	// 复用原有 Shot/i 局部变量，不增加原生类字段；仅在发射事件中执行。
-	if (TargetActor != None)
-	{
-		i = 0;
-		foreach AllActors(class'Actor', Shot)
-		{
-			if (Shot == TargetActor)
-			{
-				i = 1;
-				break;
-			}
-		}
-		if (i == 0)
-			TargetActor = None;
-		Shot = None;
-	}
+    if (TargetActor != None)
+    {
+        i = 0;
+        foreach AllActors(class'Actor', Shot)
+        {
+            if (Shot == TargetActor)
+            {
+                i = 1;
+                break;
+            }
+        }
+        if (i == 0 && Pawn != None)
+        {
+            foreach Pawn.AllActors(class'Actor', Shot)
+            {
+                if (Shot == TargetActor)
+                {
+                    i = 1;
+                    break;
+                }
+            }
+        }
+        if (i == 0)
+        {
+            foreach AllObjects(class'LevelInfo', CandidateLevel)
+            {
+                if (CandidateLevel.Game != None &&
+                    ((GameManager(Level.Game) != None && CandidateLevel.Game == Level.Game) ||
+                     (Pawn != None && Pawn.Level != None && GameManager(Pawn.Level.Game) != None && CandidateLevel.Game == Pawn.Level.Game)))
+                {
+                    foreach CandidateLevel.AllActors(class'Actor', Shot)
+                    {
+                        if (Shot == TargetActor)
+                        {
+                            i = 1;
+                            break;
+                        }
+                    }
+                    if (i != 0)
+                        break;
+                }
+            }
+        }
+        if (i == 0)
+            TargetActor = None;
+        Shot = None;
+        CandidateLevel = None;
+    }
 
 	if ( TargetActor == None || TargetActor.bDeleteMe ) 
 	{
@@ -6308,14 +6342,34 @@ exec function AddEnchant(string Name)
 {
 	local class<EnchantType> EnchantClass;
 	local EnchantType EnchantType;
+	local int i, Count;
 
 	// 从EnchantFx包中动态加载附魔类
 	EnchantClass = class<EnchantType>(DynamicLoadObject("EnchantFx."$Name, class'Class'));
 	if ( EnchantClass != None ) 
 	{
+		if (Character(Pawn) == None)
+			return;
+		for (i = 0; i < Character(Pawn).EnchantTypes.Length; i++)
+		{
+			EnchantType = Character(Pawn).EnchantTypes[i];
+			if (EnchantType != None && EnchantType.Owner == Pawn && EnchantType.EnchantDesc ~= Name)
+			{
+				Count++;
+				if (EnchantType.bDeleteMe)
+					Count++;
+				if (EnchantType.Class != EnchantClass)
+					Count++;
+			}
+		}
+		if (Count == 1)
+			return;
 		// 生成附魔对象并添加到玩家的附魔列表
 		EnchantType = Spawn(EnchantClass, Pawn);
+		if (EnchantType == None)
+			return;
 		EnchantType.EnchantDesc = Name;
+		RemoveEnchant(Name);
 		Character(Pawn).EnchantTypes[Character(Pawn).EnchantTypes.Length] = EnchantType;
 	}
 }
@@ -6344,7 +6398,7 @@ exec function SetEnchantRotation(string Name, int Pitch, int Yaw, int Roll)
 	{
 		EnchantType = Character(Pawn).EnchantTypes[i];
 		// 如果找到匹配的附魔，跳出循环
-		if ( EnchantType != None && EnchantType.EnchantDesc != Name )
+		if ( EnchantType != None && EnchantType.EnchantDesc ~= Name )
 			break;
 	}
 	// 如果找到附魔，设置其发射器的相对旋转
@@ -6366,20 +6420,26 @@ exec function RemoveEnchant(string Name)
 	local int i;
 	local EnchantType EnchantType;
 
-	// 查找指定名称的附魔
-	for ( i = 0;i < Character(Pawn).EnchantTypes.Length;i++ ) 
+	while (true)
 	{
-		EnchantType = Character(Pawn).EnchantTypes[i];
-		// 如果找到匹配的附魔，跳出循环
-		if ( EnchantType != None && EnchantType.EnchantDesc == Name )
-			break;
-	}
-	// 如果找到附魔，销毁并从列表中移除
-	if ( i < Character(Pawn).EnchantTypes.Length ) 
-	{
-		EnchantType = Character(Pawn).EnchantTypes[i];
-		EnchantType.Destroy();
-		Character(Pawn).EnchantTypes.Remove(i, 1);
+		// 查找指定名称的附魔
+		for ( i = 0;i < Character(Pawn).EnchantTypes.Length;i++ )
+		{
+			EnchantType = Character(Pawn).EnchantTypes[i];
+			// 如果找到匹配的附魔，跳出循环
+			if ( EnchantType != None && EnchantType.EnchantDesc ~= Name )
+				break;
+		}
+		// 如果找到附魔，销毁并从列表中移除
+		if ( i < Character(Pawn).EnchantTypes.Length )
+		{
+			EnchantType = Character(Pawn).EnchantTypes[i];
+			Character(Pawn).EnchantTypes.Remove(i, 1);
+			if (EnchantType.Owner == Pawn)
+				EnchantType.Destroy();
+		}
+		else
+			return;
 	}
 }
 
@@ -7637,30 +7697,22 @@ event RemoveNote(int nID)
 
 event ReadNote(int nID)	
 {
-
-	local int i;
-
-	for ( i = 0 ; i < InBoxNotes.Length ; i++ )	
-	{
-
-		if ( InBoxNotes[i].NoteID == nID )	
-		{
-
-			if ( InBoxNotes[i].bRead != True )	
-			{
-			
-				InBoxNotes[i].bRead = True;
-
-				
-				if ( InStr(InBoxNotes[i].From, "SYS@") == -1 )		
-					nNoteUnread--;
-				else												
-					nHelperUnread--;
-
-				break;
-			}
-		}
-	}
+    local int i;
+    for (i = 0; i < InBoxNotes.Length; i++)
+    {
+        if (InBoxNotes[i].NoteID == nID && !InBoxNotes[i].bRead)
+        {
+            InBoxNotes[i].bRead = true;
+            if (InStr(InBoxNotes[i].From, "SYS@") == -1)
+            {
+                if (nNoteUnread > 0)
+                    nNoteUnread--;
+            }
+            else if (nHelperUnread > 0)
+                nHelperUnread--;
+            break;
+        }
+    }
 }
 
 event int GetSymbolFromQuests(string strNPC)
@@ -7828,6 +7880,11 @@ exec function BGFXStatus()
     foreach AllActors(class'BlackGoldWeaponFxLink', Link)
         if (Link.Weapon != None && Link.Weapon.Base == Pawn)
             Link.ReportToLog();
+}
+
+function bool ReleaseSpiritReference(Actor ReleasedSpirit)
+{
+    return false;
 }
 
 defaultproperties
